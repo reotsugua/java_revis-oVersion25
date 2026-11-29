@@ -6,22 +6,15 @@ public class Main {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
-        String operacao = scanner.nextLine();
+        String codigoInformado = scanner.nextLine();
+        String codigoEsperado = scanner.nextLine();
 
-        // A validacao deve ser exata, respeitando maiusculas e minusculas.
-        // Compare a entrada com os tres codigos permitidos.
-        boolean operacaoValida = false;
-
-        // TODO: atualize a variavel operacaoValida para true se a operacao for DEPOSITO, SAQUE ou TRANSFERENCIA.
-//        switch (operacao) {
-//            case "DEPOSITO", "TRANSFERENCIA", "SAQUE" -> operacaoValida = true;
-//        }
-
-
-
-
-
-        System.out.println(operacaoValida ? "VALID" : "INVALID");
+        // Compare os dois textos exatamente como foram lidos.
+        // Se forem identicos, exiba "ACESSO LIBERADO"; caso contrario, "ACESSO NEGADO".
+        // TODO: imprima o resultado da validacao em uma unica linha.
+        if (codigoInformado.equals(codigoEsperado)) {
+            System.out.println("ACESSO LIBERADO");
+        } else  System.out.println("ACESSO NEGADO");
 
         scanner.close();
     }
