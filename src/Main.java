@@ -5,18 +5,23 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
-        System.out.println("Informe um número inicial: ");
-        int nInicial = scanner.nextInt();
-        int nProximo;
 
-        do {
-            System.out.println("Descubra o número que estou pensando: ");
-            nProximo = scanner.nextInt();
+        String operacao = scanner.nextLine();
 
-        } while (nProximo % nInicial == 0);
+        // A validacao deve ser exata, respeitando maiusculas e minusculas.
+        // Compare a entrada com os tres codigos permitidos.
+        boolean operacaoValida = false;
 
-        System.out.println("Parabéns!!! Você acertou! =)");
+        // TODO: atualize a variavel operacaoValida para true se a operacao for DEPOSITO, SAQUE ou TRANSFERENCIA.
+//        switch (operacao) {
+//            case "DEPOSITO", "TRANSFERENCIA", "SAQUE" -> operacaoValida = true;
+//        }
 
+
+
+
+
+        System.out.println(operacaoValida ? "VALID" : "INVALID");
 
         scanner.close();
     }
