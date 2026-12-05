@@ -72,18 +72,53 @@ public class Carro {
 
     private void alterarVelocidade(boolean aumentarOuDiminuir) {
         boolean dentroDoLimiteDaPrimeiraMarcha = getVelocidade() < 20;
-        boolean dentroDoLimiteDasegundaMarcha = getVelocidade() >= 20 && getVelocidade() <= 40;
-        boolean dentroDoLimiteDaterceiraMarcha = getVelocidade() >= 40 && getVelocidade() <= 60;
-        boolean dentroDoLimiteDaquartaMarcha = getVelocidade() >= 60 && getVelocidade() <= 80;
-        boolean dentroDoLimiteDaquintaMarcha = getVelocidade() >= 80 && getVelocidade() <= 100;
-        boolean dentroDoLimiteDasextaMarcha = getVelocidade() >= 100 && getVelocidade() <= 120;
+        boolean transicaoPrimeiraPraSegunda = getVelocidade() == 20;
+        boolean dentroDoLimiteDasegundaMarcha = getVelocidade() >= 21 && getVelocidade() < 40;
+        boolean transicaoSegundaPraTerceira = getVelocidade() == 40;
+        boolean dentroDoLimiteDaterceiraMarcha = getVelocidade() >= 41 && getVelocidade() < 60;
+        boolean transicaoTerceiraPraQuarta = getVelocidade() == 60;
+        boolean dentroDoLimiteDaquartaMarcha = getVelocidade() >= 61 && getVelocidade() < 80;
+        boolean transicaoQuartaPraQuinta = getVelocidade() == 80;
+        boolean dentroDoLimiteDaquintaMarcha = getVelocidade() >= 81 && getVelocidade() < 100;
+        boolean transicaoQuintaPraSexta = getVelocidade() == 100;
+        boolean dentroDoLimiteDasextaMarcha = getVelocidade() >= 101 && getVelocidade() <= 120;
 
-        if (getMarchaAtual() == Marcha.PRIMEIRA && dentroDoLimiteDaPrimeiraMarcha) definirAlteracao(aumentarOuDiminuir);
-        if (getMarchaAtual() == Marcha.SEGUNDA && dentroDoLimiteDasegundaMarcha) definirAlteracao(aumentarOuDiminuir);
-        if (getMarchaAtual() == Marcha.TERCEIRA && dentroDoLimiteDaterceiraMarcha) definirAlteracao(aumentarOuDiminuir);
-        if (getMarchaAtual() == Marcha.QUARTA && dentroDoLimiteDaquartaMarcha) definirAlteracao(aumentarOuDiminuir);
-        if (getMarchaAtual() == Marcha.QUINTA && dentroDoLimiteDaquintaMarcha) definirAlteracao(aumentarOuDiminuir);
-        if (getMarchaAtual() == Marcha.SEXTA && dentroDoLimiteDasextaMarcha) definirAlteracao(aumentarOuDiminuir);
+        if (dentroDoLimiteDaPrimeiraMarcha) {
+            if (getMarchaAtual() == Marcha.PRIMEIRA) definirAlteracao(aumentarOuDiminuir);
+            else System.out.println("Para transitar nessa velocidade, é necessário estar na Primeira marcha");
+        } else if (transicaoPrimeiraPraSegunda) {
+            if (getMarchaAtual() == Marcha.PRIMEIRA) System.out.println("Para transitar nessa velocidade, é necessário estar na Segunda marcha");
+            else definirAlteracao(aumentarOuDiminuir);
+        } else if (dentroDoLimiteDasegundaMarcha) {
+            if (getMarchaAtual() == Marcha.SEGUNDA) definirAlteracao(aumentarOuDiminuir);
+            else System.out.println("Para transitar nessa velocidade, é necessário estar na Segunda marcha");
+        } else if (transicaoSegundaPraTerceira) {
+            if (getMarchaAtual() == Marcha.SEGUNDA) System.out.println("Para transitar nessa velocidade, é necessário estar na Terceira marcha");
+            else definirAlteracao(aumentarOuDiminuir);
+        } else if (dentroDoLimiteDaterceiraMarcha) {
+            if (getMarchaAtual() == Marcha.TERCEIRA) definirAlteracao(aumentarOuDiminuir);
+            else System.out.println("Para transitar nessa velocidade, é necessário estar na Terceira marcha");
+        } else if (transicaoTerceiraPraQuarta) {
+            if (getMarchaAtual() == Marcha.TERCEIRA) System.out.println("Para transitar nessa velocidade, é necessário estar na Quarta marcha");
+            else definirAlteracao(aumentarOuDiminuir);
+        } else if (dentroDoLimiteDaquartaMarcha) {
+            if (getMarchaAtual() == Marcha.QUARTA) definirAlteracao(aumentarOuDiminuir);
+            else System.out.println("Para transitar nessa velocidade, é necessário estar na Quarta marcha");
+        } else if (transicaoQuartaPraQuinta) {
+            if (getMarchaAtual() == Marcha.QUARTA) System.out.println("Para transitar nessa velocidade, é necessário estar na Quinta marcha");
+            else definirAlteracao(aumentarOuDiminuir);
+        } else if (dentroDoLimiteDaquintaMarcha) {
+            if (getMarchaAtual() == Marcha.QUINTA) definirAlteracao(aumentarOuDiminuir);
+            else System.out.println("Para transitar nessa velocidade, é necessário estar na Quinta marcha");
+        } else if (transicaoQuintaPraSexta) {
+            if (getMarchaAtual() == Marcha.QUINTA) System.out.println("Para transitar nessa velocidade, é necessário estar na Sexta marcha");
+            else definirAlteracao(aumentarOuDiminuir);
+        } else if (dentroDoLimiteDasextaMarcha) {
+            if (getMarchaAtual() == Marcha.SEXTA) definirAlteracao(aumentarOuDiminuir);
+            else System.out.println("Para transitar nessa velocidade, é necessário estar na Sexta marcha");
+        } else {
+            System.out.println("Velocidade fora dos limites permitidos.");
+        }
     }
 
     private boolean isLigado() {
