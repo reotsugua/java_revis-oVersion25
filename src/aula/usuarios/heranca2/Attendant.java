@@ -8,7 +8,7 @@ public class Attendant extends User{
     }
 
     public void receivePayments(float value){
-        if (value <= 0) throw new IllegalArgumentException("Valor inválido!");
+        if (value<=0) throw new IllegalArgumentException("Valor inválido!");
         setCashier(this.cashier += value);
     }
 
