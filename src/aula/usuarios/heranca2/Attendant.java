@@ -4,7 +4,7 @@ public class Attendant extends User{
     private float cashier;
     public Attendant(String name, String email, String password) {
         super(name, email, password, false);
-        this.cashier = 0.0f;
+        this.cashier = 0f;
     }
 
     public void receivePayments(float value){
